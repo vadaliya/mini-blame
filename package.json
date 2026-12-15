@@ -1,14 +1,19 @@
 {
   "name": "mini-blame",
   "displayName": "mini-blame",
-  "description": "",
+  "description": "Lightweight Git inline blame, hover details, commit inspector, and line history for VS Code.",
   "version": "0.0.5",
   "publisher": "bhargav-vadaliya",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vadaliya/mini-blame.git"
+  },
   "icon": "mini-blame_icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },
   "categories": [
+    "SCM Providers",
     "Other"
   ],
   "activationEvents": [
@@ -40,14 +45,24 @@
       {
         "command": "mini-blame.showLineHistory",
         "title": "Show Line History"
+      },
+      {
+        "command": "mini-blame.toggle",
+        "title": "Mini Blame: Toggle Inline Annotations"
       }
     ],
     "configuration": {
       "title": "Mini Blame",
       "properties": {
+        "mini-blame.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable inline Git blame annotations."
+        },
         "mini-blame.debounceDelay": {
           "type": "integer",
           "default": 200,
+          "minimum": 0,
           "description": "The delay in milliseconds before showing blame annotations after the cursor settles."
         },
         "mini-blame.annotationFormat": {
@@ -55,10 +70,35 @@
           "default": "${author}, ${relDate} • ${subject}",
           "description": "Template for inline blame annotations. Placeholders: ${author}, ${email}, ${relDate}, ${fullDate}, ${subject}, ${hash}."
         },
+        "mini-blame.maxAnnotationLength": {
+          "type": "integer",
+          "default": 80,
+          "minimum": 20,
+          "description": "Maximum character length of the inline blame annotation before truncating."
+        },
         "mini-blame.ignoreWhitespace": {
           "type": "boolean",
           "default": false,
           "description": "Ignore whitespace differences when running git blame and git diff."
+        },
+        "mini-blame.lineHistoryLimit": {
+          "type": "integer",
+          "default": 50,
+          "minimum": 1,
+          "description": "Maximum number of commits to load in Show Line History."
+        },
+        "mini-blame.customHosts": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "github",
+              "gitlab",
+              "bitbucket"
+            ]
+          },
+          "description": "Map self-hosted Git hostnames (e.g. git.company.com) to a web provider (github, gitlab, or bitbucket)."
         }
       }
     }
